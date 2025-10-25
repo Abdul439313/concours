@@ -1,0 +1,142 @@
+/* Reset + base ------------------------------------------------------------ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root{
+  --bg-1:#0b0f14;           /* fond principal */
+  --bg-2:#111827cc;         /* cartes translucides */
+  --border:#1f2937;         /* bordures douces */
+  --text:#e5e7eb;           /* texte principal */
+  --muted:#94a3b8;          /* texte secondaire */
+  --accent:#8b5cf6;         /* violet */
+  --accent-2:#3b82f6;       /* bleu */
+  --ok:#10b981;             /* vert */
+  --warn:#fbbf24;           /* jaune */
+}
+
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 10% -10%, #1e1b4b66 0%, transparent 40%),
+              radial-gradient(900px 500px at 90% 10%, #0ea5e966 0%, transparent 35%),
+              var(--bg-1);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 0 16px 48px;
+}
+
+/* Layout ------------------------------------------------------------------ */
+.container{
+  max-width: 1100px;
+  margin: 24px auto 48px;
+}
+
+.header{
+  position: sticky; top: 0; z-index: 20;
+  backdrop-filter: blur(10px);
+  background: #0b0f14cc;
+  border-bottom: 1px solid var(--border);
+}
+.header-inner{
+  max-width: 1100px; margin: 0 auto; padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand{ display:flex; align-items:center; gap:10px; }
+.brand h1{ font-weight:300; font-size: 20px; letter-spacing: .2px; }
+
+.ws-indicator{
+  display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:1px solid var(--border); border-radius: 999px;
+  color: var(--muted); font-size: 14px;
+}
+.ws-dot{ width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
+.ws-dot.ok{ background: var(--ok); }
+
+/* Sections ---------------------------------------------------------------- */
+.main-content{ display:flex; flex-direction:column; gap:18px; }
+
+.section{
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.section-title{
+  font-size: 16px; font-weight: 300; color: #c084fc;
+  display:flex; align-items:center; gap:8px; margin-bottom: 12px;
+}
+
+/* Grilles ----------------------------------------------------------------- */
+.grid{
+  display:grid; gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+/* Boutons pills ----------------------------------------------------------- */
+.pill{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding: 10px 14px; border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #0f172a; color: var(--text);
+  cursor:pointer; transition: .2s ease;
+}
+.pill:hover{ transform: translateY(-1px); border-color: #334155; }
+.pill.active{ background:#1e1b4b; border-color: var(--accent); box-shadow: 0 0 0 1px #6d28d9 inset; }
+
+/* Cartes images (si tu ajoutes des vignettes plus tard) ------------------ */
+.card{
+  position:relative; overflow:hidden; border-radius:14px;
+  border:1px solid var(--border); background:#0f172a;
+  transition:.25s ease; cursor:pointer;
+}
+.card:hover{ transform: translateY(-2px); border-color:#334155; }
+.card.active{ border-color:#22d3ee; box-shadow:0 0 0 1px #22d3ee inset; }
+.card .img{ width:100%; aspect-ratio: 16/10; object-fit: cover; display:block; }
+.card .overlay{ position:absolute; inset:0; background: linear-gradient(to top, #000a 0%, #0004 40%, transparent 100%); }
+.card .label{ position:absolute; left:0; right:0; bottom:0; padding:10px; font-weight:300; }
+
+/* Contrôles --------------------------------------------------------------- */
+.controls{ display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
+
+.range label{ color: var(--muted); font-size:14px; margin-bottom:6px; display:block; }
+.range input[type="range"]{
+  width:100%; height: 8px; background:#1f2937; border-radius:6px; outline:none;
+  accent-color: var(--accent);
+}
+
+.toggle{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding: 10px 12px; border:1px solid var(--border); border-radius:12px; background:#0f172a;
+}
+.toggle .btn{
+  display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius: 10px;
+  border:1px solid #334155; background:#0b1320; color:var(--text); cursor:pointer;
+}
+.toggle .btn.active{ border-color: var(--accent); background:#1e1b4b; }
+
+/* CTA --------------------------------------------------------------------- */
+.cta{
+  margin-top: 6px;
+  padding: 12px 16px; border-radius:12px; border:1px solid #4338ca;
+  background: linear-gradient(180deg, #4f46e5, #312e81);
+  color:#fff; font-weight:600; cursor:pointer; text-align:center;
+}
+.cta:hover{ filter: brightness(1.05); transform: translateY(-1px); }
+
+/* Responsive -------------------------------------------------------------- */
+@media (max-width: 720px){
+  .header-inner{ padding: 12px; }
+  .brand h1{ font-size: 18px; }
+}
+/* Ratios spécifiques */
+.artist-card .img { aspect-ratio: 4 / 5; }
+.background-card .img { aspect-ratio: 16 / 10; }
+
+/* Halo violet façon maquette */
+.card.active{
+  border-color:#7c3aed;
+  box-shadow:
+    0 0 0 1px #7c3aed inset,
+    0 12px 30px -8px rgba(124, 58, 237, .45);
+}
